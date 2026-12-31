@@ -93,7 +93,26 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :app_pojavlauncher:assembleDebug
+          set +e
+          ./gradlew --no-daemon :app_pojavlauncher:assembleDebug 2>&1 | tee build.log
+          EXIT=${PIPESTATUS[0]}
+          if [ "$EXIT" -ne 0 ]; then
+            echo "Gradle build failed with exit code $EXIT - last lines:"
+            tail -n 80 build.log
+            exit $EXIT
+          fi
+
+      # If the build fails, publish the tail of the Gradle log as a release body
+      # so the error is readable from the GitHub API (handy for debugging forks).
+      - name: Publish build log on failure
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: morphyz-buildlog-${{ github.run_id }}-${{ github.run_attempt }}
+          name: "Morphyz Launcher - build log #${{ github.run_number }}"
+          body_path: build.log
+          prerelease: true
+          make_latest: false
 
       - name: Prepare finished APK
         id: apk
