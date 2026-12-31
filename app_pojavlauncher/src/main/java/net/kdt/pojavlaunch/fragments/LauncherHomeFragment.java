@@ -100,6 +100,7 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
     // Stage
     private TextView mLaunchLabel;
     private TextView mHeroName;
+    private TextView mInstName, mInstMeta;
     private PremiumPlayButtonView mLaunchButton;
     private View mLaunchSpecs;
     private TextView mSpecJavaText;
@@ -155,6 +156,8 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
         mSpecJavaText = view.findViewById(R.id.lh_spec_java_text);
         mSpecRamText = view.findViewById(R.id.lh_spec_ram_text);
         mHeroName = view.findViewById(R.id.lh_hero_name);
+        mInstName = view.findViewById(R.id.lh_inst_name);
+        mInstMeta = view.findViewById(R.id.lh_inst_meta);
         mPlayer = view.findViewById(R.id.lh_player);
         setupPlayer();
         mAccountChip = view.findViewById(R.id.lh_account_chip);
@@ -226,6 +229,50 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
             net.kdt.pojavlaunch.Anime.in(dc, net.kdt.pojavlaunch.Anime.Fx.POP, 500, 520, net.kdt.pojavlaunch.Anime.OUT_BACK);
             net.kdt.pojavlaunch.Anime.in(mAccountChip, net.kdt.pojavlaunch.Anime.Fx.FADE_LEFT, 80, 620, net.kdt.pojavlaunch.Anime.OUT_EXPO);
         }
+
+        // ── Millida-style stage cards: Shop / My Skin / Friends / Discord / gear ──
+        View shopCard = view.findViewById(R.id.lh_card_shop);
+        if (shopCard != null) shopCard.setOnClickListener(v -> {
+            net.kdt.pojavlaunch.Anime.pop(v);
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            if (mPrimaryKey == null) {
+                CreationTypeDialog.show(this);
+                return;
+            }
+            LauncherPreferences.DEFAULT_PREF.edit()
+                    .putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, mPrimaryKey).apply();
+            Bundle args = new Bundle(1);
+            args.putString(ManageModsFragment.BUNDLE_PROFILE_KEY, mPrimaryKey);
+            navigateTo(ModsSearchFragment.class, ModsSearchFragment.TAG, args);
+        });
+
+        View skinCard = view.findViewById(R.id.lh_card_skin);
+        if (skinCard != null) skinCard.setOnClickListener(v -> {
+            net.kdt.pojavlaunch.Anime.pop(v);
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            navigateTo(SkinManagerFragment.class, SkinManagerFragment.TAG, null);
+        });
+
+        // Friends card + top gear open Settings via the dock route (the
+        // Virtual LAN toggle lives on the settings page).
+        View friendsCard = view.findViewById(R.id.lh_card_friends);
+        View gearBtn = view.findViewById(R.id.lh_btn_settings);
+        View.OnClickListener openSettings = v -> {
+            net.kdt.pojavlaunch.Anime.pop(v);
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            android.app.Activity act = getActivity();
+            View dockSettings = act != null ? act.findViewById(R.id.lh_nav_settings) : null;
+            if (dockSettings != null) dockSettings.performClick();
+        };
+        if (friendsCard != null) friendsCard.setOnClickListener(openSettings);
+        if (gearBtn != null) gearBtn.setOnClickListener(openSettings);
+
+        View discordCard = view.findViewById(R.id.lh_card_discord);
+        if (discordCard != null) discordCard.setOnClickListener(v -> {
+            net.kdt.pojavlaunch.Anime.pop(v);
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            net.kdt.pojavlaunch.CsLinks.open(v.getContext(), net.kdt.pojavlaunch.CsLinks.DISCORD);
+        });
 
         // One pass of elastic press feedback for everything on the stage.
         UiMotion.attachTouchFeedback(view.findViewById(R.id.lh_content));
@@ -948,13 +995,17 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
         if (mKeys.isEmpty()) {
             mPrimaryKey = null;
             mLaunchLabel.setText("CREATE");
+            if (mInstName != null) mInstName.setText("No instance yet");
+            if (mInstMeta != null) mInstMeta.setText("Create your first instance");
             crossfadeBackground(null);
             if (mLaunchSpecs != null) mLaunchSpecs.setVisibility(View.GONE);
             return;
         }
         mPrimaryKey = mKeys.get(0);
         MinecraftProfile p = mProfiles.get(0);
-        mLaunchLabel.setText("LAUNCH");
+        mLaunchLabel.setText("PLAY");
+        if (mInstName != null) mInstName.setText(p.name != null ? p.name : "Instance");
+        if (mInstMeta != null) mInstMeta.setText(instanceMeta(p, -1));
         mLaunchButton.setContentDescription("Launch " + (p.name != null ? p.name : "instance"));
 
         if (mLaunchSpecs != null) {
@@ -971,19 +1022,21 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
             Tools.runOnUiThread(() -> {
                 if (!isAdded() || !key.equals(mPrimaryKey)) return;
                 mPrimaryMods = count;
+                if (mInstMeta != null) mInstMeta.setText(instanceMeta(p, count));
                 crossfadeBackground(bg);
             });
         });
     }
 
-    /** Crossfades the full-screen artwork between the two layers (dimmed to 55%). */
+    /** Crossfades the full-screen artwork between the two layers (dimmed so the
+        orange Millida-style stage remains dominant). */
     private void crossfadeBackground(@Nullable Drawable next) {
         if (next == null) {
             // Elegant Minecraft-themed fallback.
             next = androidx.core.content.ContextCompat.getDrawable(requireContext(),
                     R.drawable.bg_hero_minecraft);
         }
-        final float target = 0.55f;
+        final float target = 0.38f;
         ImageView incoming = mBgFrontIsA ? mBgB : mBgA;
         ImageView outgoing = mBgFrontIsA ? mBgA : mBgB;
         incoming.setImageDrawable(next);
@@ -1750,6 +1803,25 @@ public class LauncherHomeFragment extends Fragment implements DragTutorialHost {
         if (v.contains("quilt")) return "Quilt";
         if (v.contains("optifine")) return "OptiFine";
         return null;
+    }
+
+    /** "Fabric · 1.21.4 · 12 mods" line for the PLAYING TODAY instance card. */
+    private static String instanceMeta(MinecraftProfile p, int modCount) {
+        String loader = "Vanilla";
+        String id = p != null ? p.lastVersionId : null;
+        if (id != null) {
+            int dash = id.indexOf('-');
+            if (dash > 0) {
+                String tok = id.substring(0, dash).trim();
+                if (!tok.isEmpty())
+                    loader = Character.toUpperCase(tok.charAt(0)) + tok.substring(1);
+            }
+        }
+        String mcVer = p != null ? HomeProfileAdapter.extractMcVersion(p.lastVersionId) : null;
+        StringBuilder sb = new StringBuilder(loader);
+        if (mcVer != null && !mcVer.isEmpty()) sb.append(" \u00b7 ").append(mcVer);
+        if (modCount >= 0) sb.append(" \u00b7 ").append(modCount).append(modCount == 1 ? " mod" : " mods");
+        return sb.toString();
     }
 
     private String resolveJavaVersion(MinecraftProfile p) {
