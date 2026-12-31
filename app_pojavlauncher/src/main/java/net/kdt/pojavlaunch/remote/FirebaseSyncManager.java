@@ -105,10 +105,17 @@ public final class FirebaseSyncManager {
         String custom = dbUrlFromPrefs(ctx);
         if (!custom.isEmpty()) return custom;
         try {
-            String res = ctx.getString(R.string.firebase_database_url);
-            if (res != null && res.startsWith("https://")) return res;
+            // Looked up by name (not R.string) so the app still compiles when the
+            // build used a google-services.json without a Realtime Database URL,
+            // in which case the plugin generates no firebase_database_url string.
+            int resId = ctx.getResources().getIdentifier(
+                    "firebase_database_url", "string", ctx.getPackageName());
+            if (resId != 0) {
+                String res = ctx.getString(resId);
+                if (res != null && res.startsWith("https://")) return res;
+            }
         } catch (Throwable ignored) {}
-        return "https://";
+        return "";
     }
 
     public static boolean isConfigured(Context ctx) {

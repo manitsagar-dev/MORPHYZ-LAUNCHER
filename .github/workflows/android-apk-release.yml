@@ -57,7 +57,8 @@ jobs:
             "project_info": {
               "project_number": "000000000000",
               "project_id": "morphyz-launcher",
-              "storage_bucket": "morphyz-launcher.appspot.com"
+              "storage_bucket": "morphyz-launcher.appspot.com",
+              "firebase_url": "https://morphyz-launcher-default-rtdb.firebaseio.com"
             },
             "client": [
               {
