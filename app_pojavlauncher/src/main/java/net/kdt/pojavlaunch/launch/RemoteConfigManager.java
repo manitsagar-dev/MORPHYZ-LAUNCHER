@@ -16,7 +16,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * RemoteConfigManager — GitHub Remote Config for Morphyz Launcher.
+ * RemoteConfigManager — GitHub Remote Config for Morphyz Client.
  *
  * Fetches and caches remote/config.json straight from the launcher repo via
  * GitHub Raw:

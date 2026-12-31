@@ -65,7 +65,7 @@ public final class ResourceBrowserDialog extends DialogFragment {
 
     public static final String TAG = "cs_resource_browser";
 
-    private static final String UA = "MorphyzLauncher/1.0";
+    private static final String UA = "MorphyzClient/1.0";
     private static final String API = "https://api.modrinth.com/v2";
     private static final int PAGE = 24;
     private static final int TYPE_PACKS = 0;
@@ -448,7 +448,7 @@ public final class ResourceBrowserDialog extends DialogFragment {
         try {
             android.content.SharedPreferences p = net.kdt.pojavlaunch.prefs.LauncherPreferences.DEFAULT_PREF;
             if (p == null && getContext() != null) {
-                p = getContext().getSharedPreferences("morphyzlauncher_settings", android.content.Context.MODE_PRIVATE);
+                p = getContext().getSharedPreferences("morphyzclient_settings", android.content.Context.MODE_PRIVATE);
             }
             return p != null ? p.getString(
                     net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_KEY_CURRENT_PROFILE, null) : null;

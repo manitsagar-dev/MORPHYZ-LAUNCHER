@@ -1,4 +1,4 @@
-name: Build Morphyz Launcher APK
+name: Build Morphyz Client APK
 
 on:
   push:
@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           if [ ! -f app_pojavlauncher/google-services.json ]; then
-            echo "No google-services.json found - generating placeholder for Morphyz Launcher"
+            echo "No google-services.json found - generating placeholder for Morphyz Client"
             cat > app_pojavlauncher/google-services.json <<'JSON'
           {
             "project_info": {
@@ -64,19 +64,19 @@ jobs:
               {
                 "client_info": {
                   "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
-                  "android_client_info": { "package_name": "com.morphyzlauncher.plus" }
+                  "android_client_info": { "package_name": "com.morphyzclient.plus" }
                 },
                 "oauth_client": [],
-                "api_key": [ { "current_key": "AIzaSyMorphyzLauncherPlaceholderKey0000000" } ],
+                "api_key": [ { "current_key": "AIzaSyMorphyzClientPlaceholderKey0000000" } ],
                 "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
               },
               {
                 "client_info": {
                   "mobilesdk_app_id": "1:000000000000:android:1111111111111111111111",
-                  "android_client_info": { "package_name": "com.morphyzlauncher.plus.debug" }
+                  "android_client_info": { "package_name": "com.morphyzclient.plus.debug" }
                 },
                 "oauth_client": [],
-                "api_key": [ { "current_key": "AIzaSyMorphyzLauncherPlaceholderKey0000000" } ],
+                "api_key": [ { "current_key": "AIzaSyMorphyzClientPlaceholderKey0000000" } ],
                 "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
               }
             ],
@@ -89,7 +89,7 @@ jobs:
       # Optional: add a CURSEFORGE_API_KEY repository secret to enable the
       # CurseForge store in the built APK (Modrinth works without any key).
       # Without it the CurseForge tab simply stays disabled and the build still succeeds.
-      - name: Build Morphyz Launcher APK
+      - name: Build Morphyz Client APK
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
@@ -110,7 +110,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: morphyz-buildlog-${{ github.run_id }}-${{ github.run_attempt }}
-          name: "Morphyz Launcher - build log #${{ github.run_number }}"
+          name: "Morphyz Client - build log #${{ github.run_number }}"
           body_path: build.log
           prerelease: true
           make_latest: false
@@ -125,7 +125,7 @@ jobs:
             exit 1
           fi
           mkdir -p dist
-          OUT="dist/MorphyzLauncher-debug-build${{ github.run_number }}.apk"
+          OUT="dist/MorphyzClient-debug-build${{ github.run_number }}.apk"
           cp "$SRC" "$OUT"
           echo "path=$OUT" >> "$GITHUB_OUTPUT"
           echo "Finished APK: $OUT"
@@ -134,7 +134,7 @@ jobs:
       - name: Upload APK as build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MorphyzLauncher-APK
+          name: MorphyzClient-APK
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
 
@@ -142,15 +142,15 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: morphyz-apk-build-${{ github.run_id }}-${{ github.run_attempt }}
-          name: "Morphyz Launcher - APK build #${{ github.run_number }}"
+          name: "Morphyz Client - APK build #${{ github.run_number }}"
           body: |
-            Finished Morphyz Launcher APK, built automatically by GitHub Actions.
+            Finished Morphyz Client APK, built automatically by GitHub Actions.
 
             - Type: Debug (signed with the standard Android debug key)
             - Commit: ${{ github.sha }}
             - Run: #${{ github.run_number }}
 
-            Install the attached APK on your Android phone to try Morphyz Launcher.
+            Install the attached APK on your Android phone to try Morphyz Client.
             This is a test build, not a stable production release.
           files: ${{ steps.apk.outputs.path }}
           prerelease: true

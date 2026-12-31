@@ -19,7 +19,7 @@ import net.kdt.pojavlaunch.csclient.CsClientSelection;
 import java.util.List;
 
 /**
- * Morphyz Client — version picker (Aurora design, Morphyz Launcher V1.0).
+ * Morphyz Client — version picker (Aurora design, Morphyz Client V1.0).
  *
  * <p>Hero brand card + version cards that cascade in with the shared
  * {@code aur_cascade} layout animation; each card uses the new

@@ -517,7 +517,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         try {
             SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                     ? LauncherPreferences.DEFAULT_PREF
-                    : getSharedPreferences("morphyzlauncher_settings", MODE_PRIVATE);
+                    : getSharedPreferences("morphyzclient_settings", MODE_PRIVATE);
             return p.getBoolean(key, false);
         } catch (Throwable ignored) { return false; }
     }
@@ -678,7 +678,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     }
 
     // Item-2: the live FPS overlay is user-draggable anywhere on screen.
-    // Position persists per device (morphyzlauncher_settings → fpsChipTx/Ty) and is
+    // Position persists per device (morphyzclient_settings → fpsChipTx/Ty) and is
     // restored the next time the chip appears. Clamp keeps the chip fully
     // inside the content frame; a light press-scale gives premium feedback.
     private boolean mFpsDragArmed;
@@ -719,7 +719,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                         try {
                             SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                                     ? LauncherPreferences.DEFAULT_PREF
-                                    : getSharedPreferences("morphyzlauncher_settings", MODE_PRIVATE);
+                                    : getSharedPreferences("morphyzclient_settings", MODE_PRIVATE);
                             p.edit()
                                     .putInt(keyX, (int) v.getTranslationX())
                                     .putInt(keyY, (int) v.getTranslationY())
@@ -744,7 +744,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             try {
                 SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                         ? LauncherPreferences.DEFAULT_PREF
-                        : getSharedPreferences("morphyzlauncher_settings", MODE_PRIVATE);
+                        : getSharedPreferences("morphyzclient_settings", MODE_PRIVATE);
                 float tx = p.getInt(keyX, 0);
                 float ty = p.getInt(keyY, 0);
                 View parent = (View) chip.getParent();
@@ -769,7 +769,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         try {
             SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                     ? LauncherPreferences.DEFAULT_PREF
-                    : getSharedPreferences("morphyzlauncher_settings", MODE_PRIVATE);
+                    : getSharedPreferences("morphyzclient_settings", MODE_PRIVATE);
             showFps = p.getBoolean("showFpsCounter", false);
             showMem = p.getBoolean("showMemoryChip", false);
         } catch (Throwable ignored) {}
@@ -923,7 +923,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         } catch (NumberFormatException e) { folder.mkdir(); }
 
         if (hasMods("sodium"))
-            Logger.appendToLog("WARNING: Sodium is being used. MORPHYZ LAUNCHER supports it, but if you encounter visual glitches or crashes, report them in our community!");
+            Logger.appendToLog("WARNING: Sodium is being used. MORPHYZ CLIENT supports it, but if you encounter visual glitches or crashes, report them in our community!");
         Tools.printLauncherInfo(versionId, Tools.isValidString(minecraftProfile.javaArgs) ? minecraftProfile.javaArgs : LauncherPreferences.PREF_CUSTOM_JAVA_ARGS, Tools.getTotalDeviceMemory(this));
         if(Tools.LOCAL_RENDERER.equals("opengles_mobileglues")) {
             try {

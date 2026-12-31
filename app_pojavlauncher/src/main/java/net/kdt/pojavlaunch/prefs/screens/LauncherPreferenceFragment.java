@@ -574,7 +574,7 @@ public class LauncherPreferenceFragment extends Fragment {
             case "Miscellaneous":
                 return "Verification, capes, and extra compatibility switches that support special cases.";
             case "Sponsors":
-                return "Official partners who keep MORPHYZ LAUNCHER fast, free, and professionally backed.";
+                return "Official partners who keep MORPHYZ CLIENT fast, free, and professionally backed.";
             case "Performance":
                 return "Live FPS, memory telemetry and low-pause runtime tuning for steadier gameplay.";
             default:
@@ -652,7 +652,7 @@ public class LauncherPreferenceFragment extends Fragment {
         try {
             net.kdt.pojavlaunch.prefs.SharedSettings.syncIntoPreferences(context);
         } catch (Throwable ignored) {}
-        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
         SharedPreferences draftPrefs = SettingsSaveManager.getDraftPrefs(context);
         SharedPreferences.Editor editor = draftPrefs.edit();
         editor.clear();
@@ -687,7 +687,7 @@ public class LauncherPreferenceFragment extends Fragment {
                 items.add(new SettingItem("perf_presets_general", SettingItem.TYPE_PRESET_PANEL,
                         "Quick Device Optimizer", "1-Click auto-tuning for your device", null));
                 items.add(new SettingItem("check_for_update_btn", SettingItem.TYPE_ACTION,
-                        "Check for updates", "See if a newer Morphyz Launcher is available", null)
+                        "Check for updates", "See if a newer Morphyz Client is available", null)
                         .setAction(() -> net.kdt.pojavlaunch.remote.FirebaseSyncManager.checkForUpdateManual(requireActivity())));
                 items.add(new SettingItem("launcher_animations", SettingItem.TYPE_DROPDOWN,
                         "Animations", "Turn launcher animations on or off", "full")
@@ -874,7 +874,7 @@ public class LauncherPreferenceFragment extends Fragment {
                     launcherItems.add(new SettingItem("perf_presets_launcher", SettingItem.TYPE_PRESET_PANEL, "Performance Presets", "", null));
                     launcherItems.add(new SettingItem("check_for_update_btn", SettingItem.TYPE_ACTION,
                             "Check for Update",
-                            "Check online for the latest MORPHYZ LAUNCHER release",
+                            "Check online for the latest MORPHYZ CLIENT release",
                             null).setAction(() -> {
                         net.kdt.pojavlaunch.remote.FirebaseSyncManager.checkForUpdateManual(requireActivity());
                     }));
@@ -1018,7 +1018,7 @@ public class LauncherPreferenceFragment extends Fragment {
                     List<SettingItem> advItems = new ArrayList<>();
                     advItems.add(new SettingItem("check_for_update_adv_btn", SettingItem.TYPE_ACTION,
                             "Check for Update",
-                            "Check online for the latest MORPHYZ LAUNCHER release",
+                            "Check online for the latest MORPHYZ CLIENT release",
                             null).setAction(() -> {
                         net.kdt.pojavlaunch.remote.FirebaseSyncManager.checkForUpdateManual(requireActivity());
                     }));
@@ -1036,7 +1036,7 @@ public class LauncherPreferenceFragment extends Fragment {
                                 .setMessage("Are you sure you want to reset all settings to defaults?")
                                 .setPositiveButton("Reset", (dialog, which) -> {
                                     mDraftPrefs.edit().clear().commit();
-                                    requireContext().getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE).edit().clear().commit();
+                                    requireContext().getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE).edit().clear().commit();
                                     LauncherPreferences.loadPreferences(requireContext());
                                     Toast.makeText(requireContext(), "Settings reset successfully", Toast.LENGTH_SHORT).show();
                                     requireActivity().recreate();
@@ -1095,10 +1095,10 @@ public class LauncherPreferenceFragment extends Fragment {
                     }
                     sponsorItems.add(new SettingItem("infrawire_partner_info", SettingItem.TYPE_INFO,
                             "Infrawire — Official Hosting Partner",
-                            "High-Performance VPS & Cloud Hosting • Official Cloud Hosting Partner of MORPHYZ LAUNCHER", null));
+                            "High-Performance VPS & Cloud Hosting • Official Cloud Hosting Partner of MORPHYZ CLIENT", null));
                     sponsorItems.add(new SettingItem("infrawire_about_info", SettingItem.TYPE_INFO,
                             "Official Sponsor",
-                            "Infrawire powers MORPHYZ LAUNCHER with latest-generation VPS & cloud infrastructure — NVMe SSD storage, DDR4 memory, a 10 Gbps independent global network, multi-layer Anti-DDoS protection, hourly billing from €0.007/hour and 24/7 expert support.", null));
+                            "Infrawire powers MORPHYZ CLIENT with latest-generation VPS & cloud infrastructure — NVMe SSD storage, DDR4 memory, a 10 Gbps independent global network, multi-layer Anti-DDoS protection, hourly billing from €0.007/hour and 24/7 expert support.", null));
                     sponsorItems.add(new SettingItem("infrawire_view_partner_page", SettingItem.TYPE_ACTION,
                             "View Partner Page", "Plans, benefits, and promotions — inside the launcher", null)
                             .setAction(() -> Tools.swapFragment(requireActivity(),
@@ -1470,7 +1470,7 @@ public class LauncherPreferenceFragment extends Fragment {
         boolean prevLandscape = mDraftPrefs.getBoolean("force_landscape", false);
         boolean prevNotch = LauncherPreferences.PREF_IGNORE_NOTCH;
 
-        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = mainPrefs.edit();
         for (Map.Entry<String, ?> entry : mDraftPrefs.getAll().entrySet()) {
             String key = entry.getKey();
@@ -1512,7 +1512,7 @@ public class LauncherPreferenceFragment extends Fragment {
     }
 
     private boolean verifySavedSettings(Context context) {
-        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+        SharedPreferences mainPrefs = context.getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
         SharedPreferences draftPrefs = SettingsSaveManager.getDraftPrefs(context);
         Map<String, ?> mainMap = mainPrefs.getAll();
         Map<String, ?> draftMap = draftPrefs.getAll();
@@ -1932,7 +1932,7 @@ public class LauncherPreferenceFragment extends Fragment {
                         }
                     });
 
-                    // O9 (Morphyz Launcher interaction): tapping the value chip (e.g.
+                    // O9 (Morphyz Client interaction): tapping the value chip (e.g.
                     // "4096 MB") opens a dialog to type an exact number, clamped
                     // to the slider's min/max — no more dragging through steps.
                     tvVal.setClickable(true);
@@ -2469,7 +2469,7 @@ public class LauncherPreferenceFragment extends Fragment {
             try {
                 android.content.SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                         ? LauncherPreferences.DEFAULT_PREF
-                        : ctx.getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+                        : ctx.getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
                 android.content.SharedPreferences.Editor e = p.edit();
                 e.putInt("allocation", ram);
                 e.putInt("resolutionRatio", resolution);
@@ -2526,7 +2526,7 @@ public class LauncherPreferenceFragment extends Fragment {
             try {
                 android.content.SharedPreferences p = LauncherPreferences.DEFAULT_PREF != null
                         ? LauncherPreferences.DEFAULT_PREF
-                        : panel.getContext().getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+                        : panel.getContext().getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
                 cur = p.getString("perfPreset", null);
             } catch (Throwable ignored) {}
             if ("low".equals(cur)) { state.setText("4GB ACTIVE"); state.setVisibility(View.VISIBLE); }

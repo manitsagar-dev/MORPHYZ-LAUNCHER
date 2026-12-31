@@ -19,7 +19,7 @@ import androidx.annotation.NonNull;
 public final class CsLinks {
 
     /** Same invite as {@code AboutFragment}. */
-    public static final String DISCORD = "https://discord.gg/morphyzlauncher";
+    public static final String DISCORD = "https://discord.gg/morphyzclient";
     /** Same channel as {@code CsClientPromoDialog}. */
     public static final String YOUTUBE = "https://youtube.com/@morphyzlauncher";
     public static final String WEBSITE = "https://github.com/manitsagar-dev/MORPHYZ-LAUNCHER";

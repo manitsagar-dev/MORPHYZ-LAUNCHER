@@ -21,7 +21,7 @@ import android.view.animation.LinearInterpolator;
 import androidx.annotation.Nullable;
 
 /**
- * The "M" mark of the animated launch console (Morphyz Launcher).
+ * The "M" mark of the animated launch console (Morphyz Client).
  *
  * <p>The letters are real vector geometry — a swept arc for the C and a double-arc spine for the
  * S — stroked with rounded caps. Nothing here depends on a font, which is what broke the previous

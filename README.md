@@ -1,6 +1,6 @@
 <div align="center">
 
-# Morphyz Launcher
+# Morphyz Client
 
 **A fast, modern Minecraft: Java Edition launcher for Android**
 <br>
@@ -20,13 +20,13 @@
 
 <a href="https://github.com/manitsagar-dev/MORPHYZ-LAUNCHER/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Latest%20Release-1f6feb?style=for-the-badge&logo=github&logoColor=white" alt="Download APK"></a>
 &nbsp;
-<a href="https://discord.gg/morphyzlauncher"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+<a href="https://discord.gg/morphyzclient"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 &nbsp;
-<a href="https://youtube.com/@morphyzlauncher"><img src="https://img.shields.io/badge/YouTube-Morphyz%20Launcher-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
+<a href="https://youtube.com/@morphyzlauncher"><img src="https://img.shields.io/badge/YouTube-Morphyz%20Client-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
 
 <br>
 
-<img src="assets/readme/home.jpg" alt="Morphyz Launcher home screen" width="100%">
+<img src="assets/readme/home.jpg" alt="Morphyz Client home screen" width="100%">
 
 </div>
 
@@ -34,7 +34,7 @@
 
 ## About
 
-Morphyz Launcher lets you play Minecraft: Java Edition on Android with a clean, redesigned interface, one-tap mod loaders, built-in mod and world downloads, and tools that fix crashes for you. It is built by **Morphyz** on top of the open-source PojavLauncher project.
+Morphyz Client lets you play Minecraft: Java Edition on Android with a clean, redesigned interface, one-tap mod loaders, built-in mod and world downloads, and tools that fix crashes for you. It is built by **Morphyz** on top of the open-source PojavLauncher project.
 
 <br>
 
@@ -131,7 +131,7 @@ Full changelogs are on the [Releases](https://github.com/manitsagar-dev/MORPHYZ-
 
 ## Support and community
 
-- **Discord:** https://discord.gg/morphyzlauncher — help, announcements and feedback
+- **Discord:** https://discord.gg/morphyzclient — help, announcements and feedback
 - **YouTube:** https://youtube.com/@morphyzlauncher — tutorials and update videos
 - **Bugs:** open an [issue](https://github.com/manitsagar-dev/MORPHYZ-LAUNCHER/issues) and attach the crash report from the crash screen or the Logs tab
 
@@ -141,7 +141,7 @@ If the game crashes after an update, open the crash screen and press **AUTO FIX*
 
 ## Partners
 
-Morphyz Launcher is the official launcher of **OPTL (Official Pojav Tierlist)**. See the **Partners** page inside the launcher for details and perks.
+Morphyz Client is the official launcher of **OPTL (Official Pojav Tierlist)**. See the **Partners** page inside the launcher for details and perks.
 
 <br>
 
@@ -149,9 +149,9 @@ Morphyz Launcher is the official launcher of **OPTL (Official Pojav Tierlist)**.
 
 ## Building the APK yourself
 
-Morphyz Launcher builds with GitHub Actions: push to `main` (or run the
-**Build Morphyz Launcher APK** workflow manually from the Actions tab) and the
-finished `MorphyzLauncher-debug-build<run>.apk` is attached to the Actions run
+Morphyz Client builds with GitHub Actions: push to `main` (or run the
+**Build Morphyz Client APK** workflow manually from the Actions tab) and the
+finished `MorphyzClient-debug-build<run>.apk` is attached to the Actions run
 as an artifact and published as a GitHub Release.
 
 Locally you need JDK 17, the Android SDK (platform 34, build-tools 34.0.0) and
@@ -168,7 +168,7 @@ key — set the `CURSEFORGE_API_KEY` repository secret in GitHub Actions (or dro
 the key in `app_pojavlauncher/curseforge_key.txt` locally) and rebuild. Without
 a key the CurseForge tab stays disabled; everything else still works.
 
-**Base & credits:** Morphyz Launcher is a rebranded fork of the CS-style Android
+**Base & credits:** Morphyz Client is a rebranded fork of the CS-style Android
 launcher family (CS Launcher Plus, itself built on Amethyst and PojavLauncher),
 released under the GNU GPL v3.0. See `NOTICE` for full upstream attribution.
 

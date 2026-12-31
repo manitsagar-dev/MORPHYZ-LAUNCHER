@@ -19,7 +19,7 @@ import androidx.fragment.app.FragmentActivity;
 import net.kdt.pojavlaunch.R;
 
 /**
- * Morphyz Launcher — Morphyz Client Promo Dialog.
+ * Morphyz Client — Morphyz Client Promo Dialog.
  *
  * Displays the official English promo for Morphyz Client ("80% completed — complete 1,000 subscribers
  * on our YouTube channel to launch immediately!").

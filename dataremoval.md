@@ -1,5 +1,5 @@
-# Remove Morphyz Launcher account data
-Morphyz Launcher uses two types of accounts:
+# Remove Morphyz Client account data
+Morphyz Client uses two types of accounts:
 - Local accounts
 - Microsoft accounts
 <br>

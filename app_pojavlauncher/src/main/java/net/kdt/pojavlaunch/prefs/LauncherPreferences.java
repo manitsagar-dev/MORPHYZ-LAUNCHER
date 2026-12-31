@@ -98,7 +98,7 @@ public class LauncherPreferences {
         boolean isDevicePowerful = isDevicePowerful(ctx);
 
         if (DEFAULT_PREF == null) {
-            DEFAULT_PREF = ctx.getSharedPreferences("morphyzlauncher_settings", Context.MODE_PRIVATE);
+            DEFAULT_PREF = ctx.getSharedPreferences("morphyzclient_settings", Context.MODE_PRIVATE);
         }
 
         // The launcher and the game are two processes with two independent copies of this file.

@@ -21,7 +21,7 @@ import net.kdt.pojavlaunch.R;
 import java.util.Map;
 
 /**
- * Morphyz Launcher — Firebase Cloud Messaging (FCM) push notifications service.
+ * Morphyz Client — Firebase Cloud Messaging (FCM) push notifications service.
  *
  * Handles registration token acquisition, automatic topic subscriptions
  * ("launcher_updates", "launcher_announcements", "server_news", "maintenance"),
@@ -31,10 +31,10 @@ import java.util.Map;
  */
 public class CsFirebaseMessagingService extends FirebaseMessagingService {
 
-    private static final String TAG = "FCM_MorphyzLauncher";
+    private static final String TAG = "FCM_MorphyzClient";
 
-    public static final String CHANNEL_UPDATES_ID = "morphyz_launcher_updates";
-    public static final String CHANNEL_ANNOUNCEMENTS_ID = "morphyz_launcher_announcements";
+    public static final String CHANNEL_UPDATES_ID = "morphyz_client_updates";
+    public static final String CHANNEL_ANNOUNCEMENTS_ID = "morphyz_client_announcements";
 
     private static final String TOPIC_UPDATES = "launcher_updates";
     private static final String TOPIC_ANNOUNCEMENTS = "launcher_announcements";
@@ -56,7 +56,7 @@ public class CsFirebaseMessagingService extends FirebaseMessagingService {
                     "Launcher Updates",
                     NotificationManager.IMPORTANCE_HIGH
             );
-            updatesChannel.setDescription("Notifications for MORPHYZ LAUNCHER application updates");
+            updatesChannel.setDescription("Notifications for MORPHYZ CLIENT application updates");
 
             NotificationChannel announcementsChannel = new NotificationChannel(
                     CHANNEL_ANNOUNCEMENTS_ID,
@@ -219,7 +219,7 @@ public class CsFirebaseMessagingService extends FirebaseMessagingService {
             message = notif.getBody();
         }
         if (title == null || title.trim().isEmpty()) {
-            title = "MORPHYZ LAUNCHER";
+            title = "MORPHYZ CLIENT";
         }
         if (message == null) {
             message = "";

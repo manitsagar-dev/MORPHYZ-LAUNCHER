@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ═══════════════════════════════════════════════════════════════════
-  MORPHYZ LAUNCHER — MULTI-RT RUNTIME ROW (V4 REDESIGN)
+  MORPHYZ CLIENT — MULTI-RT RUNTIME ROW (V4 REDESIGN)
   ═══════════════════════════════════════════════════════════════════
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
