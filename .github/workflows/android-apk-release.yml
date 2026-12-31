@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - arena/bbae3d63-morphyz-launcher
+      - arena/43388d5b-morphyz-launcher
   workflow_dispatch:
 
 permissions:
